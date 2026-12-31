@@ -18,8 +18,10 @@ The pinned story uses one reversible ScrollTrigger playhead from 0 to 10.45. Pos
 | 12 | 7.52–8.31 | Scroll | A fine screen moves into the glazed opening. A second light cue draws attention to the finished room. |
 | 13 | 8.44–9.02 | Scroll | The field of view narrows to the actual door position in the original exterior. The room recedes behind the concrete. |
 | 14 | 9.01–9.75 | Scroll | A diagonal mask reveals the matched finished villa from right to left. As the opening framing returns, the invitation appears. |
-| 15 | Services | Selection | The chosen installation opens inline with its image, description and relevant enquiry options. |
+| 15 | Services | Selection | The camera moves to the exterior door. Eight tabs switch the full view and bring the relevant enquiry or design controls into reach. |
 | 16 | Projects | Drag or arrow keys | The divider changes the exposed portion of the original structure over the completed house. |
-| 17 | Gallery | Hover, tap or keys | A small image push signals enlargement. A dialog lets visitors inspect individual finishes. |
-| 18 | Why KPL | Scroll | Twenty-one timber slats turn and withdraw from the garden view. They share geometry and a material in a single instanced mesh. |
+| 17 | Gallery | Hover, tap or keys | Two wide rooms alternate with pairs of close-ups. A slight vertical drift connects the crops on scroll. Visitors can open any image and cycle through all six in the same order. |
+| 18 | Why KPL | Scroll | Twenty-one instanced timber slats withdraw from a window opening. Three stops connect its dimensions to the profile and the installation. Each step can also be selected directly. |
 | 19 | Navigation | Tap or keyboard | Section links move to the requested heading. A wheel or touch gesture cancels the automated movement. |
+| 20 | Installation | Tap or keyboard | Move the sash along its track and back to test how it clears the sill. |
+| 21 | Contact | Scroll | On desktop the finished room travels in the direction of the sash, followed by the form. On phones the image settles above the fields. |

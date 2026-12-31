@@ -36,7 +36,7 @@ export function makeLouvres(canvas) {
     for(let i=0;i<21;i++){
       const offset=(i-10)/10
       const turn=MathUtils.smootherstep(t-i*.013,0,.63)
-      pivot.position.set(offset*2.08-2.94*turn,0,0)
+      pivot.position.set(offset*2.08-4.45*turn,0,0)
       pivot.rotation.set(0,-.14-turn*1.25,0)
       pivot.updateMatrix()
       slats.setMatrixAt(i,pivot.matrix)
