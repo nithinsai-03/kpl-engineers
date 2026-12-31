@@ -14,7 +14,7 @@ The eye follows one entrance, from a void in the concrete to a lit front door.
 | 7 · Arrival | Pull back through the entrance and reveal the finished building. Visitors can start a project or see the designs. | 13, 14 |
 | Services | Inspect each installation, choose a window configuration or open an enquiry. | 15 |
 | Projects | Compare both exteriors and inspect the rooms and products. | 16, 17 |
-| Why KPL | Look through timber louvres to see the finished room and review six aspects of the work. | 18 |
-| Contact | Start a WhatsApp draft, call the team or find the workshop in Nellore. | 19 |
+| Why KPL | Follow one window from the site measurement through the choice of frame to the final sliding check. Each step illustrates two strengths. | 18, 20 |
+| Contact | Return to the finished room, prepare a WhatsApp draft, call the team or find the workshop in Nellore. | 19, 21 |
 
 The reference video informed the movement through a threshold, the fixed view of a room during installation, the comparison slider and the focus on individual components. The sequence follows KPL's finishing work after structural construction.

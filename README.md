@@ -2,13 +2,17 @@
 
 A single walk through a Nellore home connects the exposed concrete of the entrance to the walnut joinery, daylight and warm lamps of the finished rooms.
 
-[Open the homepage](site/index.html) · [Motion notes](motion.md) · [Storyboard](plan.md) · [Screen review](study/index.html) · [Checks](verification.md)
+[Open the homepage](site/index.html) · [Motion notes](motion.md) · [Storyboard](plan.md) · [V2 screen archive](study/index.html) · [Checks](verification.md)
 
 ## Running the site
 
 The self-contained static build is in `site/`. Open `site/index.html` in Chrome or run `npm start` from this project and visit [the local preview](http://127.0.0.1:4173/). A static host should serve that directory at its root, with support for HTTP byte ranges and the correct MP4 and WebM MIME types.
 
 For development, install dependencies with `npm ci`, edit the React components in `src/` or the style sheet in `site/`, and run `npm run build`. This keeps the original esbuild workflow. The Three.js timber screen is a separate bundle loaded only near the Why KPL section. On browsers without WebGL, the room underneath remains visible.
+
+## V3 typography
+
+The headings use Hanken Grotesk. The existing KPL wordmark, labels and body use Manrope. The Latin variable WOFF2 files and OFL licences live in `site/assets/`. The first section of `site/style.css` defines the responsive type scale, spacing, surfaces and text colours. The site serves its own fonts and preserves the direct file preview.
 
 ## Media
 
@@ -22,4 +26,4 @@ The form prepares a message for the visitor to review and send through WhatsApp.
 
 ## Checks
 
-With the local server running and Chrome installed, `npm test` checks navigation, media seeking, reduced motion, the before/after slider, the gallery, window options and forms. Tests intercept outgoing messages locally. `npm run review -- 1440x900,390x844 story,transitions,below` captures the sections and handoffs. `node study/tour.mjs` records the live scroll sequence and converts the silent preview using FFmpeg. Review files are stored separately from the public build.
+With the local server running and Chrome installed, `npm test` checks navigation, media seeking, reduced motion, the before/after slider, the gallery, window options and forms. Tests intercept outgoing messages locally. `npm run review -- 1440x900,390x844 story,transitions,below,tabs` captures both widths. Run `node study/proof.mjs` to update the local screen review. The comparison layouts use saved screenshots of the previous site. `node study/tour.mjs` records the live scroll sequence and converts the silent preview using FFmpeg. `node study/interior-tour.mjs` records the handoff from the final reveal through the new sections. Review files are stored separately from the public build.

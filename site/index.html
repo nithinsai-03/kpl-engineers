@@ -3,11 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fbf7f0">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 46'%3E%3Cpath fill='%2396613c' d='M1 44V13L23 2v42h-5V10l-12 6v28zm26 0V2l20 10v32h-5V15L32 10v34zM9 44V20l6-3v27zm26 0V17l4 2v25z'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f5f0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 46'%3E%3Cpath fill='%23896346' d='M1 44V13L23 2v42h-5V10l-12 6v28zm26 0V2l20 10v32h-5V15L32 10v34zM9 44V20l6-3v27zm26 0V17l4 2v25z'/%3E%3C/svg%3E">
   <title>KPL Engineers — Windows, doors and interiors in Nellore</title>
   <meta name="description" content="Explore custom uPVC windows, mosquito mesh, WPC and uPVC doors, modular interiors and CNC jaali work by KPL Engineers in Autonagar, Nellore.">
   <link rel="preload" href="assets/shell.webp" as="image" fetchpriority="high">
+  <script>
+    // Chromium blocks cross-origin font preloads in a local file preview.
+    if (location.protocol !== 'file:') {
+      for (const family of ['hanken-grotesk', 'manrope']) {
+        const preload = document.createElement('link')
+        Object.assign(preload, {rel:'preload', as:'font', type:'font/woff2',
+          href:'assets/' + family + '.woff2', crossOrigin:'anonymous'})
+        document.head.append(preload)
+      }
+    }
+  </script>
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
 </head>
