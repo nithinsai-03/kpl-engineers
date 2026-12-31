@@ -1,8 +1,18 @@
 # KPL Engineers homepage review
 
-[Inspect the desktop and mobile captures](study/index.html) · [Open the site](site/index.html)
+[Open the V3 site](site/index.html) · [V2 screen archive](study/index.html)
 
-## What was checked
+## V3 review
+
+The baseline is the local `v-2` revision `44bd1f6`. Three type studies used the shell, the living room and the entrance service at 1440 × 900 and 390 × 844. Hanken Grotesk and Manrope kept the question in three lines and left the doorway visible. The other studies used Newsreader with DM Sans and Inter with Instrument Sans.
+
+- Compared 339 pairs of local captures at 1920 × 1080, 1440 × 900, 1280 × 720, 820 × 1180, 390 × 844 and 360 × 800. The review covers the seven stages, transitions, eight services, comparison, gallery, six viewer captions, window studies, dialogs, navigation, form and footer. Full-resolution comparisons are separate from the static build.
+- Sampled contrast behind text at settled frames. The foundation and contact labels needed more contrast. Checked those again after adjusting the foreground and the local gradient. Partial fades and every possible frame of the video are outside this measurement.
+- Chromium reported zero layout shift in the initial local load samples at the six sizes. Both WOFF2 files were used over HTTP and when opening the HTML directly. The gallery, tabs, forms, slider, video seeking, window design, message drafts and reduced motion are covered by `npm test`.
+- Additional landscape checks found the comparison could cover the service index when there was little vertical room. The short layout uses the portrait handoff so the visitor can scroll through the controls first.
+- The entrance footage still changes perspective at the door. The test environment covers Chrome emulation. Physical devices, Safari, a production connection and WhatsApp delivery remain unverified.
+
+## V2 review
 
 - The three supplied 1920 × 1080 HEVC clips were sampled across their full durations. The edit uses the entrance shot through frame 106 and both room films through frame 120. Web encodes omit audio.
 - The original opening and finished house images match in roofline, storeys, balcony, entry and camera position. The entrance insert has a round pier in place of the exterior visualisation's rectangular pier. This is a conceptual tour.

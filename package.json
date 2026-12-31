@@ -10,8 +10,8 @@
     "test": "node study/check.mjs"
   },
   "devDependencies": {
+    "@fontsource-variable/hanken-grotesk": "^6.0.2",
     "@fontsource-variable/manrope": "^5.2.5",
-    "@fontsource/instrument-serif": "^5.2.5",
     "bun": "^1.5.0",
     "esbuild": "^0.27.0",
     "playwright": "^1.55.0",

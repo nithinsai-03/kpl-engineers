@@ -3,7 +3,7 @@ import {startJourney} from './journey.js'
 import {Services, Projects, Why, Contact} from './Portfolio.jsx'
 
 import {Icon,Brand} from './Brand.jsx'
-const links=[['home','Home'],['journey','Our Journey'],['services','Services'],['projects','Projects'],['why','Why KPL']]
+const links=[['home','Home'],['journey','Our journey'],['services','Services'],['projects','Projects'],['why','Why KPL']]
 function Header(){
   const [open,toggle]=useState(false), menu=useRef()
   useEffect(()=>{
@@ -17,19 +17,19 @@ function Header(){
     <Brand/>
     <button ref={menu} type="button" className="menu" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} aria-controls="mainLinks" onClick={()=>toggle(!open)}><i/><i/></button>
     <nav id="mainLinks" aria-label="Main">{links.map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}</nav>
-    <a className="pill reach" href="#contact">Get in Touch<Icon className="diagonal"/></a>
+    <a className="pill reach" href="#contact">Get in touch<Icon className="diagonal"/></a>
   </header>
 }
 
 export const captions=[
-  ['Home finishing & interiors',<>A Building Is Built.<br/>But When Does It<br/>Become <em>a Home?</em></>,'Every empty space has a possibility. Every unfinished wall has a story waiting to begin. We bring that vision to life.'],
-  ['The foundation of your dream',<>Every Beautiful Home<br/>Starts With <em>a Vision.</em></>,'We walk through your space with you. How you live, the light you like and what you need to store shape our first design decisions.'],
-  ['Doors that welcome you home',<>The First Impression<br/>of <em>Your Home.</em></>,'From elegant main entrances to beautifully crafted interior doors, we bring character, security, and style to every entrance.'],
-  ['Windows that bring life inside',<>Let the <em>Light In.</em></>,'Thoughtfully designed windows that connect your interiors with the outside world while bringing comfort, functionality, and elegance.'],
-  ['Living spaces',<>Empty Spaces.<br/><em>Endless Possibilities.</em></>,'We transform ordinary spaces into beautiful environments that reflect your personality and lifestyle.'],
-  ['Cupboards & storage',<>Beauty Meets<br/><em>Functionality.</em></>,'Smartly designed cupboards and storage solutions that make every corner of your home more functional and organised.'],
-  ['The finishing touches',<>Every Detail Makes<br/><em>a Difference.</em></>,'From practical essentials to the smallest finishing details, we make sure everything comes together perfectly.'],
-  ['The final reveal',<>It Started as<br/>a Building. Now<br/>It’s <em>Your Home.</em></>,'From the first design decision to the final finishing touch, KPL Engineers brings every part of your dream home together.']
+  ['Home finishing & interiors',<>A building is built.<br/>But when does it<br/><span>become a home?</span></>,'Every empty space has a possibility. Every unfinished wall has a story waiting to begin. We bring that vision to life.'],
+  ['The foundation of your dream',<>Every beautiful home<br/>starts with a vision.</>,'We walk through your space with you. How you live, the light you like and what you need to store shape our first design decisions.'],
+  ['Doors that welcome you home',<>The first impression<br/>of your home.</>,'From elegant main entrances to beautifully crafted interior doors, we bring character, security, and style to every entrance.'],
+  ['Windows that bring life inside',<>Let the light in.</>,'Thoughtfully designed windows that connect your interiors with the outside world while bringing comfort, functionality, and elegance.'],
+  ['Living spaces',<>Empty spaces.<br/>Endless possibilities.</>,'We transform ordinary spaces into beautiful environments that reflect your personality and lifestyle.'],
+  ['Cupboards & storage',<>Beauty meets<br/>functionality.</>,'Smartly designed cupboards and storage solutions that make every corner of your home more functional and organised.'],
+  ['The finishing touches',<>Every detail makes<br/>a difference.</>,'From practical essentials to the smallest finishing details, we make sure everything comes together perfectly.'],
+  ['The final reveal',<>It started as<br/>a building.<br/><span>Now it’s your home.</span></>,'From the first design decision to the final finishing touch, KPL Engineers brings every part of your dream home together.']
 ]
 function Caption({index}){
   const [label,title,body]=captions[index], Heading=index===0?'h1':'h2'
@@ -38,8 +38,8 @@ function Caption({index}){
     <Heading tabIndex="-1">{title}</Heading>
     <p>{body}</p>
     {(!index||index===7)&&<div className="actions">
-      <a className="pill" href="#contact">{index?'Start Your Home Transformation':"Let's Build Your Dream Home"}<Icon className="diagonal"/></a>
-      <a className="textLink" href={index?'#projects':'#journey'}>{index?'Explore Our Projects':'Explore Our Journey'}<Icon className="down"/></a>
+      <a className="pill" href="#contact">{index?'Start your home transformation':"Let’s build your dream home"}<Icon className="diagonal"/></a>
+      <a className="textLink" href={index?'#projects':'#journey'}>{index?'Explore our projects':'Explore our journey'}<Icon className="down"/></a>
     </div>}
   </div>
 }

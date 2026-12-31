@@ -165,7 +165,7 @@ export function Services() {
         {services.map((item,i)=>
           <div key={item.label} role="tabpanel" hidden={selected!==i}
             id={'service-'+i} aria-labelledby={'choose-'+i}>
-            <h2>{item.name}<br/><em>{item.detail}.</em></h2>
+            <h2>{item.name}<br/>{item.detail}</h2>
             <p>{item.copy}</p>
             <div className="serviceLinks">
               {item.photo==='wideWindow' ? <>
@@ -194,7 +194,7 @@ function Compare() {
   return <div className="comparison">
     <div className="comparisonTitle">
       <div className="kicker">Our projects</div>
-      <h2>Before<br/><em>& after.</em></h2>
+      <h2>Before <br/>&amp; after</h2>
       <p>Drag the line to see how the same house takes shape.</p>
     </div>
     <div className="compare">
@@ -254,7 +254,8 @@ export function Projects() {
       const compare=container.querySelector('.comparison')
       const hold=document.querySelector('.serviceHold')
       const distance=()=>document.querySelector('.stage').offsetHeight-document.querySelector('header').offsetHeight
-      const vertical=()=>innerWidth<=innerHeight || innerWidth<=760
+      // Let the index scroll fully into view when the showroom needs more than one screen.
+      const vertical=()=>innerWidth<=innerHeight || innerWidth<=840 || innerHeight<580
       gsap.timeline({
         defaults:{ease:'none'},
         scrollTrigger:{trigger:container,start:'top bottom',end:()=>'+='+distance(),scrub:true,invalidateOnRefresh:true}
@@ -277,7 +278,7 @@ export function Projects() {
   return <section ref={section} className="block projects" onFocusCapture={revealOnFocus} id="projects" tabIndex="-1">
     <Compare/>
     <div className="galleryTitle">
-      <h3>Design <em>visualisations.</em></h3>
+      <h3>Design <br/>visualisations</h3>
       <Project index={0} open={open}/>
     </div>
     <div className="detailPair">
@@ -335,7 +336,7 @@ export function Contact(){
       <div className="invitation">
         <img loading="lazy" alt="Afternoon light across a finished living room in walnut and cream" src="assets/room.webp"/>
         <div className="kicker">Get in touch</div>
-        <h2>Ready to turn your<br/> building into <em>a home?</em></h2>
+        <h2>Ready to turn your building into a home?</h2>
         <address>
           <a href="tel:+918142686100">+91 81426 86100</a>
           <a href={map} target="_blank" rel="noreferrer"><Icon id="pin"/>Plot No. 56A, Phase 1, Autonagar, Nellore<Icon className="diagonal"/></a>
@@ -343,7 +344,7 @@ export function Contact(){
         </address>
       </div>
       <form onSubmit={compose} aria-label="Project enquiry">
-        <h3>Tell us about <em>your space.</em></h3>
+        <h3>Tell us about your space</h3>
         <label>Your name<input required autoComplete="name" pattern=".*\S.*" name="Name" placeholder="Full name" maxLength={80}/></label>
         <label>Phone number<input required autoComplete="tel" type="tel" name="Phone" placeholder="+91" pattern="(?=(?:\D*\d){7,15}\D*$)[0-9 +\-\(\)]+" title="Include 7 to 15 digits" maxLength={22}/></label>
         <label>Email address<input autoComplete="email" type="email" name="Email" placeholder="Email (optional)" maxLength={150}/></label>

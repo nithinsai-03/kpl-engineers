@@ -125,7 +125,7 @@ export function Why() {
         <div className="kicker">Why KPL Engineers?</div>
         <div aria-live="polite" aria-atomic="true">
           <div key={index} className="explanation">
-            <h2>{step.title} <em>{step.detail}</em></h2>
+            <h2>{step.title} <span>{step.detail}</span></h2>
             {step.points.map(([name,copy])=><p key={name}><strong>{name}</strong>{copy}</p>)}
           </div>
         </div>
