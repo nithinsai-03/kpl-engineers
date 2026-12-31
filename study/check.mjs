@@ -1,0 +1,107 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+import {resolve} from 'node:path'
+
+const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const failures=[]
+async function check(width,height,reduce=false,file=false){
+  const page=await browser.newPage({viewport:{width,height},reducedMotion:reduce?'reduce':'no-preference',isMobile:width<600,hasTouch:width<600})
+  page.setDefaultTimeout(4500)
+  page.on('pageerror',error=>failures.push(error.message))
+  page.on('console',m=>{if(m.type()==='error')failures.push(m.text())})
+  page.on('response',r=>{if(r.status()>=400)failures.push(r.status()+' '+r.url())})
+  await page.addInitScript(()=>{window.open=url=>{window.draft=url}})
+  const url=file?pathToFileURL(resolve('site/index.html')).href:'http://127.0.0.1:4173/'
+  const click=sel=>page.locator(sel).first().click()
+  const waitStage=async n=>{
+    await page.waitForFunction(n=>document.querySelector('[data-caption="'+n+'"]').style.opacity>.99,n)
+  }
+  const jump=async n=>{
+    await click('[data-step="'+n+'"]')
+    await waitStage(n)
+    await page.waitForTimeout(reduce?40:420)
+    const film=['','','entrance','living','living','bedroom','living',''][n]
+    if(film&&!reduce){
+      await page.waitForFunction(f=>{
+        const el=document.querySelector('[data-film='+f+']')
+        return el.readyState>=2&&!el.seeking&&el.style.visibility==='visible'&&el.currentTime>.2
+      },film)
+    }
+  }
+  const inside=async selector=>{
+    const r=await page.locator(selector).first().boundingBox()
+    assert.ok(r&&r.x>=0&&r.x+r.width<=width+.5&&r.y>=-1&&r.y+r.height<=height+1, selector+' '+JSON.stringify(r))
+  }
+  const arrive=async hash=>page.waitForFunction(id=>{
+    const diff=document.querySelector(id).getBoundingClientRect().top-document.querySelector('header').offsetHeight
+    return Math.abs(diff)<6||innerHeight+scrollY>=document.documentElement.scrollHeight-3
+  },hash)
+  try{
+    await page.goto(url)
+    await page.evaluate(()=>document.fonts.ready)
+    await waitStage(0)
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+    await inside('h1');await inside('.actions .textLink')
+    await click('.actions .textLink');await waitStage(1)
+    await page.waitForTimeout(480)
+    await click('[data-shift="1"]');await waitStage(2)
+    await page.waitForTimeout(520)
+    await click('[data-shift="-1"]');await waitStage(1)
+    await page.waitForTimeout(400)
+    for(const n of [2,3,4,5,6,7])await jump(n)
+    if(reduce)assert.ok(await page.evaluate(()=>[...document.querySelectorAll('video')].every(v=>!v.src)))
+    await inside('[data-caption="7"] .textLink')
+    await click('[data-caption="7"] .textLink')
+    await arrive('#projects')
+    await page.waitForTimeout(400)
+    await page.locator('.compare input').focus()
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await page.locator('.compare input').inputValue(),'49')
+    await click('.project')
+    await page.waitForSelector('.viewer[open] img')
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await page.locator('.viewerBar h3').textContent(),'Fluted timber door')
+    await page.keyboard.press('Escape')
+    await page.waitForTimeout(180)
+    if(width<930)await click('.menu')
+    await click('nav a[href="#services"]')
+    await arrive('#services')
+    await page.waitForTimeout(410)
+    await click('[aria-controls="service-1"]')
+    await click('[data-design]')
+    await page.locator('#content select[name=Frame]').selectOption('Grey')
+    await page.locator('#content select[name=Opening]').selectOption('Casement')
+    assert.equal(await page.locator('.preview').getAttribute('data-open'),'Casement')
+    await click('.close')
+    await click('[data-photo]')
+    assert.ok(await page.locator('#modalTitle').isVisible())
+    await page.keyboard.press('Escape')
+    await click('[aria-controls="service-4"]')
+    await click('#service-4 [data-ask]')
+    await page.waitForSelector('dialog[open] input[name=Phone]')
+    await page.keyboard.press('Escape')
+    await click('.reach')
+    await arrive('#contact')
+    await page.waitForTimeout(400)
+    const form=page.locator('#contact form')
+    await form.locator('[name=Name]').fill('Site Test')
+    await form.locator('[name=Phone]').fill('abc')
+    assert.equal(await form.locator('[name=Phone]').evaluate(el=>el.checkValidity()),false)
+    await form.locator('[name=Phone]').fill('+91 90000 00000')
+    await form.locator('[name=Email]').fill('test@example.com')
+    await form.locator('textarea').fill('Kitchen & wardrobe')
+    await form.locator('button').click()
+    const draft=await page.evaluate(()=>decodeURIComponent(window.draft||''))
+    assert.ok(draft.includes('918142686100')&&draft.includes('Site Test')&&draft.includes('Kitchen & wardrobe')&&draft.includes('test@example.com'),draft)
+    await click('.footerLine a[href="#home"]')
+    await waitStage(0)
+    console.log('PASS',width,height,reduce?'reduced':'animated',file?'local file':'server')
+  }catch(e){
+    console.error('CHECK',width,await page.evaluate(()=>[scrollY,document.activeElement?.outerHTML?.slice(0,90),window.draft]))
+    failures.push(width+': '+e.stack)
+  }finally{await page.close()}
+}
+for(const size of [[1440,900],[390,844],[820,1180,true,true]])await check(...size)
+await browser.close()
+if(failures.length){console.error(failures);process.exitCode=1}

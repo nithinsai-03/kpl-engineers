@@ -1,0 +1,26 @@
+{
+  "name": "kpl-engineers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node study/serve.mjs",
+    "build": "esbuild src/main.js --bundle --format=iife --minify --loader:.webp=dataurl --outfile=site/app.js --legal-comments=linked && esbuild src/louvres.js --bundle --format=iife --minify --loader:.webp=dataurl --global-name=KPLTimber --outfile=site/timber.js --legal-comments=linked",
+    "review": "node study/review.mjs",
+    "test": "node study/check.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^5.2.5",
+    "@fontsource/instrument-serif": "^5.2.5",
+    "bun": "^1.5.0",
+    "esbuild": "^0.27.0",
+    "playwright": "^1.55.0",
+    "sharp": "^0.34.4",
+    "three": "^0.188.0"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
